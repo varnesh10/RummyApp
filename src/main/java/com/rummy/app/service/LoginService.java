@@ -1,7 +1,8 @@
 package com.rummy.app.service;
 
 import com.rummy.app.entity.Login;
-import com.rummy.app.repository.UserRepository;
+import com.rummy.app.repository.LoginRepository;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -12,22 +13,33 @@ import java.util.Optional;
 public class LoginService {
 
     @Autowired
-    private UserRepository userRepository;
+    private LoginRepository loginRepository;
 
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final BCryptPasswordEncoder passwordEncoder =
+            new BCryptPasswordEncoder();
 
-    // Register user
+    // REGISTER
     public Login register(Login user) {
+
+        if (loginRepository.findByUsername(user.getUsername()).isPresent()) {
+            throw new RuntimeException("Username already exists");
+        }
+
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        return userRepository.save(user);
+        return loginRepository.save(user);
     }
 
-    // Login user
+    // LOGIN
     public Optional<Login> login(String username, String password) {
-        Optional<Login> user = userRepository.findByUsername(username);
-        if(user.isPresent() && passwordEncoder.matches(password, user.get().getPassword())){
+
+        Optional<Login> user =
+                loginRepository.findByUsername(username);
+
+        if (user.isPresent() &&
+            passwordEncoder.matches(password, user.get().getPassword())) {
             return user;
         }
+
         return Optional.empty();
     }
 }
