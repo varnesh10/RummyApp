@@ -2,6 +2,9 @@ package com.rummy.app.service;
 
 import com.rummy.app.entity.Login;
 import com.rummy.app.repository.LoginRepository;
+import com.rummy.app.Utility.ValidationHelper;
+import com.rummy.app.exception.ValidationException;
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -20,6 +23,13 @@ public class LoginService {
 
     // REGISTER
     public Login register(Login user) {
+        // Validate username
+        if (!ValidationHelper.isValidUsername(user.getUsername())) {
+            throw new ValidationException("Username must be 3-15 characters, letters, numbers, or underscore only");
+        }
+
+    	
+    	
 
         if (loginRepository.findByUsername(user.getUsername()).isPresent()) {
             throw new RuntimeException("Username already exists");

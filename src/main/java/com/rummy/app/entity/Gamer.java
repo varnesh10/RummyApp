@@ -4,18 +4,18 @@ import java.time.Instant;
 
 public class Gamer {
 
-    private final String playerId;
+    private final String gamerId;
     private boolean connected;
     private Instant lastSeen;
 
-    public Gamer(String playerId) {
-        this.playerId = playerId;
+    public Gamer(String gamerId) {
+        this.gamerId = gamerId;
         this.connected = true;
         this.lastSeen = Instant.now();
     }
 
-    public String getPlayerId() {
-        return playerId;
+    public String getGamerId() {
+        return gamerId;
     }
 
     public boolean isConnected() {
@@ -24,10 +24,15 @@ public class Gamer {
 
     public void setConnected(boolean connected) {
         this.connected = connected;
-        this.lastSeen = Instant.now(); // update last seen on disconnect/connect
+        this.lastSeen = Instant.now();
     }
 
     public Instant getLastSeen() {
         return lastSeen;
+    }
+
+    public void markDisconnected() {
+        this.connected = false;
+        this.lastSeen = Instant.now();
     }
 }

@@ -15,14 +15,17 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    @PostMapping(value = "/save", consumes = "application/json")
+    @PostMapping("/save")
     public Users saveUser(@RequestBody Users user) {
+        System.out.println("SAVE USER HIT: " + user.getEmail());
         return userService.saveUser(
                 user.getUsername(),
                 user.getMobile(),
                 user.getEmail()
         );
     }
+
+    
 
 
 

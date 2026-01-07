@@ -3,7 +3,7 @@ package com.rummy.app.controller;
 import com.rummy.app.Dto.Dto;
 import com.rummy.app.entity.Login;
 import com.rummy.app.service.LoginService;
-import com.rummy.app.Utility.Utility;
+import com.rummy.app.security.*;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -17,17 +17,18 @@ public class AuthController {
     private LoginService loginService;
 
     @Autowired
-    private Utility jwtUtility;
+    private JwtUtility jwtUtility;
 
-    // REGISTER API
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Dto request) {
-
-        Login user = new Login();
-        user.setUsername(request.getUsername());
-        user.setPassword(request.getPassword());
-
-        return ResponseEntity.ok(loginService.register(user));
+        try {
+            Login user = new Login();
+            user.setUsername(request.getUsername());
+            user.setPassword(request.getPassword());
+            return ResponseEntity.ok(loginService.register(user));
+        } catch (RuntimeException ex) {
+            return ResponseEntity.status(409).body(ex.getMessage());
+        }
     }
 
     // LOGIN API

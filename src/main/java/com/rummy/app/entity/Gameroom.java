@@ -18,22 +18,27 @@ public class Gameroom {
         return roomId;
     }
 
+    // Add a new gamer
     public void addGamer(Gamer gamer) {
-        gamers.put(gamer.getPlayerId(), gamer);
+        gamers.put(gamer.getGamerId(), gamer);
     }
 
-    public Optional<Gamer> getGamer(String playerId) {
-        return Optional.ofNullable(gamers.get(playerId));
+    // Get a gamer by ID
+    public Optional<Gamer> getGamer(String gamerId) {
+        return Optional.ofNullable(gamers.get(gamerId));
     }
 
-    public void removeGamer(String playerId) {
-        gamers.remove(playerId);
+    // Remove a gamer by ID
+    public void removeGamer(String gamerId) {
+        gamers.remove(gamerId);
     }
 
+    // Get all gamers
     public Collection<Gamer> getGamers() {
         return gamers.values();
     }
 
+    // Check if room is empty
     public boolean isEmpty() {
         return gamers.isEmpty();
     }
